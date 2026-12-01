@@ -19,12 +19,16 @@ footer { margin-top: 32px; font-size: 12px; color: #74777d; }
 </style>
 <main>
 <h1>Piano generation by diffusion: which latent to diffuse in</h1>
-<p class="lede">One diffusion model, three latent spaces, plus a label-conditioned run. Each page shows 32 s samples from the final checkpoint,
-with audio and a piano roll.</p>
+<p class="lede">One diffusion model, three latent spaces, plus a label-conditioned run and two runs on 120 s windows. Each page shows
+samples from the final checkpoint (32 s, or 120 s on the long-window pages), with audio and a piano roll.</p>
 <a class="card" href="backbone_64d/"><h3>Backbone feature, 64-d KL bottleneck</h3><p>The diffusion model generates 64-d latents of a KL-regularised bottleneck on the backbone's 768-d contextual feature. Latents are decoded to features, then to a piano roll by the reconstruction decoder.</p><span>300k steps &middot; Frechet 209.7</span></a>
 <a class="card" href="backbone_128d/"><h3>Backbone feature, 128-d KL bottleneck</h3><p>Same as the 64-d page with a 128-d bottleneck on the backbone's 768-d contextual feature.</p><span>100k steps &middot; Frechet 255.8</span></a>
 <a class="card" href="roll_vae_64d/"><h3>Piano-roll VAE, 64-d KL latent</h3><p>The same diffusion model on a 64-d KL latent of the piano roll itself (local encoder, no context), decoded by the VAE decoder.</p><span>125k steps &middot; Frechet 367.8</span></a>
 <a class="card" href="cond_64d/"><h3>Backbone feature, 64-d, genre / emotion condition</h3><p>The 64-d model trained with a genre and an emotion label (TASTE tags). Each condition sets one label and leaves the other empty; all conditions start from the same two noise draws, so samples with the same noise number differ only by the label.</p><span>100k steps &middot; Frechet 237.9</span></a>
+<a class="card" href="long_backbone_64d/"><h3>120 s windows, backbone feature, 64-d KL bottleneck</h3><p>The 64-d backbone-feature model trained on 120 s windows instead of 32 s (same diffusion model and recipe, pieces of at least 120 s). Listen for form over the whole window.</p><span>300k steps &middot; Frechet 243.0</span></a>
+<a class="card" href="long_roll_vae_64d/"><h3>120 s windows, piano-roll VAE, 64-d KL latent</h3><p>The same 120 s setting on the 64-d KL latent of the piano roll itself (local encoder, no context).</p><span>300k steps &middot; Frechet 382.0</span></a>
+<a class="card" href="recon_120s/"><h3>120 s reconstruction of real pieces (no diffusion)</h3><p>Real 120 s validation windows, each played three ways: the real notes, the reconstruction through the backbone-feature path (feature → 64-d bottleneck → feature → piano roll) and through the piano-roll VAE. No diffusion model is involved, so anything wrong here comes from the decode path.</p><span></span></a>
+<a class="card" href="expr_flow_score/"><h3>Expression generated for a given score</h3><p>A flow model generates the expression representation for a score; the score's backbone feature plus the generated expression is decoded to a piano roll. Each piece is played five ways: the real performance, the decode with the real performance's expression, two generated expressions, and the decode from the score alone. Timing follows the real performance's time map in every row.</p><span>40k steps</span></a>
 <footer>Audio rendered with the Salamander Grand Piano soundfont (Alexander Holm, CC BY 3.0).</footer>
 </main>
 </html>

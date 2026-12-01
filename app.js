@@ -1,6 +1,6 @@
 "use strict";
-// Renders window.PAGE = {tag, title, lede, fields: [[name, value]], samples: [{name, audio, midi, notes: [[onset, dur, pitch, vel]]}]}
-const page = window.PAGE, DUR = 32, AXIS = 18;
+// Renders window.PAGE = {tag, title, dur (seconds, default 32), lede, fields: [[name, value]], samples: [{name, audio, midi, notes: [[onset, dur, pitch, vel]]}]}
+const page = window.PAGE, DUR = page.dur || 32, TICK = DUR > 60 ? 15 : 4, AXIS = 18;
 const cards = document.getElementById("cards"), contents = document.getElementById("contents");
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const panel = fields => { const p = el("div", "header-panel");
@@ -28,7 +28,7 @@ function drawRoll(view) {
     c.fillRect(on / DUR * w, rh - (pitch - lo + 1) * row, Math.max(1, dur / DUR * w), Math.max(1.2, row - 0.4));
   }
   c.globalAlpha = 1; c.fillStyle = "#74777d"; c.font = "10px system-ui, sans-serif"; c.textBaseline = "top";
-  for (let t = 0; t <= DUR; t += 4) { c.textAlign = t === 0 ? "left" : t === DUR ? "right" : "center"; c.fillText(t + " s", t / DUR * w, rh + 5); }
+  for (let t = 0; t <= DUR; t += TICK) { c.textAlign = t === 0 ? "left" : t === DUR ? "right" : "center"; c.fillText(t + " s", t / DUR * w, rh + 5); }
 }
 function drawCursor(view) {
   const [c, w, h] = size(view.cursor), t = view.audio.currentTime;
